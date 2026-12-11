@@ -697,7 +697,7 @@ function frame(now){
   requestAnimationFrame(frame);
   if (RM && !dirty) return;
   if (now - last < 14) return;
-  const busy = Math.abs(state.open - openK) > 0.001 || gustP > 0.02 || dirty || (now - (frame.kick||0)) < 2500;
+  const busy = Math.abs(state.open - openK) > 0.001 || gustP > 0.02 || dirty || true;
   if (!busy) { last = now; return; }
   let dt = Math.min(0.05, (now - last)/1000 || 0.016); last = now;
   if (!RM) tSim += dt;
