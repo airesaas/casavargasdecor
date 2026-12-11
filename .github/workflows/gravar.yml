@@ -1,0 +1,27 @@
+name: Gravar cortinas
+on:
+  push:
+    branches: [gravacao]
+  workflow_dispatch:
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: cd rec && npm init -y >/dev/null && npm i mp4-muxer@5 puppeteer@23
+      - run: |
+          node rec/server.js "$PWD" > rec/log.txt 2>&1 &
+          sleep 2
+          LIST=prega-black,rolo-linen,rolo-voil,rolo-black,romana-linen,romana-voil,romana-black,horiz-linen,horiz-voil,horiz-black node rec/run.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: videos
+          path: |
+            vid/c/*.mp4
+            vid/c/meta.json
+            rec/log.txt
