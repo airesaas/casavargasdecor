@@ -1,0 +1,10 @@
+const fs=require('fs');process.chdir(__dirname+'/..');const A=process.argv[2];
+const L=[[1,'Sofisticato · Sala','Piso vinílico'],[4,'Vinílico · Quarto','Piso vinílico'],[5,'Sofisticato · Cozinha','Piso vinílico'],[6,'Nobile · Madeira natural','Piso vinílico'],[7,'Bravo · Cozinha clara','Piso vinílico'],[9,'Studio · Concreto claro','Piso vinílico'],[10,'Terraza · Varanda','Painel ripado'],[11,'Velluto · Sala','Painel ripado'],[13,'Splendore · Área externa','Painel ripado'],[14,'Versatile · Rodapé','Rodapé']];
+const jobs=[],ms=L.map(r=>{const s=A+'/'+String(r[0]).padStart(3,'0')+'.jpg',o='img/ps/p'+String(r[0]).padStart(2,'0')+'.jpg';jobs.push(s+'|'+o);return [o,r[1],r[2]]});
+fs.writeFileSync('_parts/jobs.txt',jobs.join('\n'));
+let h=fs.readFileSync('index.html','utf8');const R=(a,b)=>{if(!h.includes(a))throw a;h=h.split(a).join(b)};
+R('data-k="Almofadas"><img src="img/pp/m16.jpg" alt="Sofá com almofadas"><div><h3>Almofadas<small>O toque final da decoração</small>','data-k="Pisos"><img src="img/ps/p01.jpg" alt="Piso vinílico em sala"><div><h3>Pisos<small>Vinílico, painel ripado e rodapé</small>');
+R("'Tapete','Almofadas']","'Tapete','Pisos']");R('p==="Almofadas"','false');R("sel==='Almofadas'","false");
+R('"Almofadas":["Almofadas","O toque final que combina com cortina, tapete e sofá.","img/pp/m16.jpg"]','"Pisos":["Pisos","Piso vinílico, painéis ripados e rodapés Ruffino, com instalação.","img/ps/p01.jpg"]');
+R('"Almofadas":[]','"Pisos":'+JSON.stringify(ms));
+fs.writeFileSync('index.html',h);console.log('ok',(h.match(/Almofada/g)||[]).length);

@@ -1,0 +1,2 @@
+const http=require('http'),fs=require('fs');let n=0;
+http.createServer((q,r)=>{r.setHeader('Access-Control-Allow-Origin','*');r.setHeader('Access-Control-Allow-Private-Network','true');r.setHeader('Access-Control-Allow-Headers','*');if(q.method!=='POST'){r.end('ok');return}const b=[];q.on('data',c=>b.push(c));q.on('end',()=>{const name=(q.url.split('?n=')[1]||('x'+(n++)));fs.writeFileSync('zap/'+name.replace(/[^\w.-]/g,'')+'.jpg',Buffer.concat(b));r.end('saved')})}).listen(8766);
