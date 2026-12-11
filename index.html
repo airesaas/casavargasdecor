@@ -236,6 +236,7 @@ footer{align-items:center}
 .wbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#fff;font-weight:600}.wbar .like{position:static}
 @media(max-width:640px){.wl{background-size:150px auto}.sim{font-size:10.5px;padding:6px 8px}}
 .fx{transform:translateY(22px)!important;transition:opacity .6s var(--e),transform .7s var(--e)!important}.fx.in{transform:none!important}
+#cx .cxv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;cursor:pointer;background:#050505}#cx .cxv.on{opacity:1}
 </style>
 </head>
 <body>
@@ -391,7 +392,7 @@ function openP(k){var p=PR[k];var ms=MODS[k]||[],g=$('pmods');g.innerHTML=ms.len
 })();
 ;(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section:not(#topo):not(#cx) h2,section:not(#topo) .kick,.p,.ex figure,.ppi,.vids>div,.rv blockquote,.form,.info>div,.fach,.faq details');els.forEach(function(e,i){e.classList.add('fx');e.style.transitionDelay=((i%4)*0.12)+'s'});var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('in',en.isIntersecting)})},{rootMargin:'0px 0px -8% 0px',threshold:0.12});els.forEach(function(e){io.observe(e)})})();
 </script>
-<script>(function(){var c=document.getElementById("cx");var done=0;function go(){if(done)return;done=1;io.disconnect();var s=document.createElement("script");s.type="module";s.src="js/cortina.js";document.body.appendChild(s)}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting)go()},{rootMargin:"900px 0px"});io.observe(c);addEventListener("load",function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(go,{timeout:2500})},1200)})})()</script>
+<script>window.CX_LIGHT={"prega-black":"0%","rolo-linen":"42%","rolo-voil":"90%","rolo-black":"0%","romana-linen":"42%","romana-voil":"90%","romana-black":"0%","horiz-linen":"42%","horiz-voil":"90%","horiz-black":"0%","wave-linen":"42%","wave-voil":"90%","wave-black":"0%","prega-linen":"42%","prega-voil":"90%"}</script><script src="js/cortina-video.js" defer></script>
 <div id="wall" class="wall" onclick="if(event.target===this||event.target.closest('.wx'))this.classList.remove('on')"><div class="wbox"><button class="wx" aria-label="Fechar">✕</button><div class="room"><div class="wl"></div><div class="wsh"></div><div class="flo"></div>
 <svg class="sofa" viewBox="0 0 400 150"><rect x="20" y="40" width="360" height="70" rx="18" fill="#cfc6b8"/><rect x="0" y="60" width="50" height="70" rx="16" fill="#bfb5a6"/><rect x="350" y="60" width="50" height="70" rx="16" fill="#bfb5a6"/><rect x="45" y="80" width="310" height="45" rx="10" fill="#d9d1c4"/><rect x="60" y="20" width="90" height="70" rx="14" fill="#e8e1d6"/><rect x="250" y="20" width="90" height="70" rx="14" fill="#e8e1d6"/><rect x="40" y="125" width="8" height="22" fill="#5a4a3a"/><rect x="352" y="125" width="8" height="22" fill="#5a4a3a"/></svg>
 <svg class="lamp" viewBox="0 0 60 260"><path d="M10 0h40l8 50H2z" fill="#f3e3c4"/><rect x="28" y="50" width="4" height="200" fill="#333"/><rect x="12" y="248" width="36" height="8" rx="4" fill="#333"/></svg>
