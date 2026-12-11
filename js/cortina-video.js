@@ -2,7 +2,7 @@
    0 – 2,5 s abre, 2,5 – 5 s fecha. Dois <video> se alternam para trocar sem piscar. */
 (function () {
   var host = document.getElementById('cx'); if (!host) return;
-  var HALF = 2.5, END = 4.98;
+  var HALF = 3.5, END = 6.98;
   var LIGHT = window.CX_LIGHT || {};
   var old = document.getElementById('gl'); if (old) old.remove();
   function mk() {
@@ -17,7 +17,7 @@
   function src(m, f) { return 'vid/c/' + m + '-' + f + '.mp4'; }
   function closedLight() { var s = LIGHT[st.model + '-' + st.fab]; return s ? parseInt(s, 10) : (st.fab === 'black' ? 4 : st.fab === 'voil' ? 78 : 42); }
   function setLight(k) { if (lightEl) { var v = Math.round(closedLight() + (100 - closedLight()) * k) + '%'; if (lightEl.textContent !== v) lightEl.textContent = v; } }
-  function prog() { var t = cur.currentTime; var p = Math.min(1, (t <= HALF ? t : t - HALF) / (HALF * 0.67)); var k = t <= HALF ? p : 1 - p; return k * k * (3 - 2 * k); }
+  function prog() { var t = cur.currentTime; var p = Math.min(1, (t <= HALF ? t : t - HALF) / (HALF * 0.714)); var k = t <= HALF ? p : 1 - p; return k * k * (3 - 2 * k); }
   var raf = 0;
   function watch() {
     setLight(prog());
@@ -32,9 +32,7 @@
   function toggle() {
     st.open = !st.open;
     ob.textContent = st.open ? 'Fechar a cortina' : 'Abrir a cortina'; ob.setAttribute('aria-pressed', st.open);
-    var t = cur.currentTime;
-    if (st.open && t >= HALF - 0.05) cur.currentTime = Math.max(0, END - t);   // estava fechando: continua abrindo do mesmo ponto
-    else if (!st.open && t < HALF) cur.currentTime = HALF + (HALF - t);       // estava abrindo: fecha do mesmo ponto
+    cur.currentTime = st.open ? 0.001 : HALF + 0.001;   // cada clique faz o movimento inteiro
     play();
   }
   function swap() {
