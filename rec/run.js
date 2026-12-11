@@ -3,7 +3,7 @@ const puppeteer = require('puppeteer');
 const fs = require('fs');
 (async () => {
   const browser = await puppeteer.launch({ headless: 'new', protocolTimeout: 0,
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1600,700', '--autoplay-policy=no-user-gesture-required'] });
+    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1600,700', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage();
   await page.setViewport({ width: 1600, height: 700 });
   page.on('console', m => console.log('page:', m.text()));
