@@ -305,9 +305,9 @@ footer{align-items:center}
 <section id="videos">
  <div class="wrap"><div class="kick">Vídeos</div><h2>Veja de <em>perto.</em></h2>
   <div class="vids">
-   <div><video src="vid/v2.mp4#t=0.5" controls playsinline muted preload="metadata"></video><p>Catálogo Pure Style</p></div>
-   <div><video src="vid/v3.mp4#t=0.5" controls playsinline muted preload="metadata"></video><p>Catálogo Pure Union</p></div>
-   <div><video src="vid/v4.mp4#t=0.5" controls playsinline muted preload="metadata"></video><p>Papel texturizado</p></div>
+   <div><video data-src="vid/v2.mp4" poster="vid/v2.jpg" controls playsinline preload="none"></video><p>Catálogo Pure Style</p></div>
+   <div><video data-src="vid/v3.mp4" poster="vid/v3.jpg" controls playsinline preload="none"></video><p>Catálogo Pure Union</p></div>
+   <div><video data-src="vid/v4.mp4" poster="vid/v4.jpg" controls playsinline preload="none"></video><p>Papel texturizado</p></div>
   </div>
   <a class="btn line ig" href="https://www.instagram.com/casavargasdecor/">Mais no Instagram <i>→</i></a>
  </div>
@@ -391,11 +391,12 @@ function openP(k){var p=PR[k];var ms=MODS[k]||[],g=$('pmods');g.innerHTML=ms.len
 })();
 ;(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section:not(#topo):not(#cx) h2,section:not(#topo) .kick,.p,.ex figure,.ppi,.vids>div,.rv blockquote,.form,.info>div,.fach,.faq details');els.forEach(function(e,i){e.classList.add('fx');e.style.transitionDelay=((i%4)*0.12)+'s'});var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('in',en.isIntersecting)})},{rootMargin:'0px 0px -8% 0px',threshold:0.12});els.forEach(function(e){io.observe(e)})})();
 </script>
-<script>(function(){var c=document.getElementById("cx");var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();var s=document.createElement("script");s.type="module";s.src="js/cortina.js";document.body.appendChild(s)}},{rootMargin:"900px 0px"});io.observe(c)})()</script>
+<script>(function(){var c=document.getElementById("cx");var done=0;function go(){if(done)return;done=1;io.disconnect();var s=document.createElement("script");s.type="module";s.src="js/cortina.js";document.body.appendChild(s)}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting)go()},{rootMargin:"900px 0px"});io.observe(c);addEventListener("load",function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(go,{timeout:2500})},1200)})})()</script>
 <div id="wall" class="wall" onclick="if(event.target===this||event.target.closest('.wx'))this.classList.remove('on')"><div class="wbox"><button class="wx" aria-label="Fechar">✕</button><div class="room"><div class="wl"></div><div class="wsh"></div><div class="flo"></div>
 <svg class="sofa" viewBox="0 0 400 150"><rect x="20" y="40" width="360" height="70" rx="18" fill="#cfc6b8"/><rect x="0" y="60" width="50" height="70" rx="16" fill="#bfb5a6"/><rect x="350" y="60" width="50" height="70" rx="16" fill="#bfb5a6"/><rect x="45" y="80" width="310" height="45" rx="10" fill="#d9d1c4"/><rect x="60" y="20" width="90" height="70" rx="14" fill="#e8e1d6"/><rect x="250" y="20" width="90" height="70" rx="14" fill="#e8e1d6"/><rect x="40" y="125" width="8" height="22" fill="#5a4a3a"/><rect x="352" y="125" width="8" height="22" fill="#5a4a3a"/></svg>
 <svg class="lamp" viewBox="0 0 60 260"><path d="M10 0h40l8 50H2z" fill="#f3e3c4"/><rect x="28" y="50" width="4" height="200" fill="#333"/><rect x="12" y="248" width="36" height="8" rx="4" fill="#333"/></svg>
 <svg class="plant" viewBox="0 0 90 200"><path d="M45 130C20 90 5 60 15 20c20 30 30 60 30 110zM45 130c25-40 40-70 30-110-20 30-30 60-30 110zM45 130c-5-50 0-90 0-125 5 35 10 75 0 125z" fill="#4e7a4a"/><path d="M22 125h46l-6 70H28z" fill="#b8805a"/></svg>
 <div class="frame"></div></div><div class="wbar"><span class="wn"></span><button class="like wlike" data-cat="Papel de parede">♥ Gostei</button></div></div></div>
+<script>document.querySelectorAll("video[data-src]").forEach(function(v){function go(){if(!v.src.includes("mp4")){v.src=v.dataset.src;v.play()}}v.addEventListener("play",go);v.addEventListener("pointerdown",go)})</script>
 </body>
 </html>
