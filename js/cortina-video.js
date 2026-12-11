@@ -5,11 +5,12 @@
   var HALF = 3.5, END = 6.98;
   var LIGHT = window.CX_LIGHT || {};
   var old = document.getElementById('gl'); if (old) old.remove();
+  var stage = document.createElement('div'); stage.className = 'cxstage'; var tx = host.querySelector('.txt'); host.insertBefore(stage, tx ? tx.nextSibling : host.firstChild);
   function mk() {
     var v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
     v.addEventListener('timeupdate', function () { if (v !== cur || v.paused) return; var s = st.open ? HALF : END; if (v.currentTime >= s - 0.02) { v.pause(); if (v.currentTime > s) v.currentTime = s - 0.01; setLight(st.open ? 1 : 0); } });
-    v.className = 'cxv'; host.insertBefore(v, host.firstChild.nextSibling); return v;
+    v.className = 'cxv'; stage.appendChild(v); return v;
   }
   var A = mk(), B = mk(), cur = A;
   var st = { model: 'wave', fab: 'linen', open: false };
