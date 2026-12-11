@@ -7,13 +7,14 @@ import * as THREE from './three.module.min.js';
  *  demo has no post chain, so it uses three's ACES instead.
  * ============================================================ */
 const canvas = document.getElementById('gl'); const host = canvas.parentElement;
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
+const WEAK = (()=>{try{const g=document.createElement('canvas').getContext('webgl');const d=g.getExtension('WEBGL_debug_renderer_info');const s=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):'';return /Intel.*HD Graphics( [2-5]\d{3}|$| Family)|Mali-[4T]|Adreno \(TM\) [3-5]|PowerVR|SwiftShader|llvmpipe/i.test(s)||(navigator.hardwareConcurrency||4)<=2}catch(e){return false}})();
+const renderer = new THREE.WebGLRenderer({canvas, antialias:!WEAK, powerPreference:'high-performance'});
 THREE.ColorManagement.enabled = true;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.type = WEAK ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.setClearColor(0x0a0806, 1);
 const MAXANISO = Math.min(16, renderer.capabilities.getMaxAnisotropy());
 
@@ -253,7 +254,7 @@ const U = clothMat.userData.u;
  *  and the weave keeps its pitch on every slope. Hems turn under on a
  *  half circle (thickness), the bottom hem returns up the back.
  * ============================================================ */
-const W = 2.0, H = 1.95, NU = 120, NV = 84, M = 5;
+const W = 2.0, H = 1.95, NU = WEAK ? 60 : 84, NV = WEAK ? 44 : 60, M = 5;
 const ROD_Y = 1.16, ROD_R = 0.028, TOP_Y = ROD_Y - 0.052;
 const N_TAB = 9, TAB_W = 0.10;
 
@@ -581,7 +582,7 @@ for (const sy of [-1, 1]){ const b = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0
 /* a spot, not a sun: the pool of light falls off into a dark room, like the workshop */
 const key = new THREE.SpotLight(0xffd0a0, 3.0, 0, 0.44, 0.9, 0);
 key.position.set(0.8, 1.6, 5.2); key.target.position.set(0.1, 0.05, 0);
-key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+key.castShadow = true; key.shadow.mapSize.set(WEAK?512:768, WEAK?512:768);
 key.shadow.camera.near = 3; key.shadow.camera.far = 11;
 key.shadow.bias = -0.0004; key.shadow.normalBias = 0.012; key.shadow.radius = 3;
 scene.add(key, key.target);
@@ -649,7 +650,7 @@ function pushMaterial(){
   winMat.color.setRGB(1, 1, 1).multiplyScalar(0.5 + 0.5*room);
   const sx = 0.8*(1 - 0.55*k); const isCloth = state.model === 'wave' || state.model === 'prega'; drape.visible = drapeR.visible = isCloth; if (typeof updBlind === 'function') updBlind(k, isCloth);
   drape.scale.x = sx; drapeR.scale.x = -sx; drape.position.x = -0.66 - 0.62*k + (0.66 - sx)*0; const off = 0.56 + 0.72*k; drape.position.x = -off; drapeR.position.x = off;
-  const g = document.getElementById('cxLight'); if (g) g.textContent = Math.round(room*100) + '%';
+  const g = document.getElementById('cxLight'); const tv = Math.round(room*100) + '%'; if (g && g.__v !== tv){ g.__v = tv; g.textContent = tv; }
 }
 const $ = id => document.getElementById(id);
 function pick(btn){ const grp = btn.parentElement; [].forEach.call(grp.children, b => b.setAttribute('aria-pressed', b === btn)); }
@@ -661,7 +662,7 @@ document.querySelectorAll('[data-fab]').forEach(el => el.addEventListener('click
 host.addEventListener('pointermove', e => { if (lastX !== null) gustP = Math.min(1.8, gustP + Math.abs(e.clientX - lastX)*0.012); lastX = e.clientX; });
 host.addEventListener('pointerleave', () => { lastX = null; });
 const ob = $('cxOpen'); if (ob) ob.addEventListener('click', () => { state.open = state.open > 0.5 ? 0 : 1; ob.textContent = state.open ? 'Fechar a cortina' : 'Abrir a cortina'; ob.setAttribute('aria-pressed', !!state.open); if (RM) openK = state.open; dirty = true; });
-let dirty = true, macroK = 0, aspect = 1, dpr = Math.min(devicePixelRatio || 1, matchMedia("(max-width:700px)").matches ? 1 : 1.25);
+let dirty = true, macroK = 0, aspect = 1, dpr = Math.min(devicePixelRatio || 1, matchMedia("(max-width:700px)").matches ? 1 : 1.25) * (WEAK ? 0.6 : 1);
 function resize(){
   const w = Math.max(1, host.clientWidth || 1200), h = Math.max(1, host.clientHeight || 800);
   aspect = w/h;
@@ -695,7 +696,7 @@ function frame(now){
   if (!running) return;
   requestAnimationFrame(frame);
   if (RM && !dirty) return;
-  if (now - last < 31) return;
+  if (now - last < 14) return;
   let dt = Math.min(0.05, (now - last)/1000 || 0.016); last = now;
   if (!RM) tSim += dt;
   step(dt, now);
@@ -708,14 +709,14 @@ function step(dt, now){
   else macroK = state.macro ? 1 : 0;
   const c0 = performance.now();
   const wnd = state.wind + gustP, fl = state.full + 0.5*openK*openK*(3 - 2*openK); gustP *= Math.exp(-dt*1.2);
-  if (drape.visible) updateCloth(tSim, wnd, fl); if ((step.n = (step.n||0) + 1) % 6 === 0) renderer.shadowMap.needsUpdate = true; cloth2.geometry = cloth.geometry; updateTabs(); updateFringe(tSim, wnd);
+  if (drape.visible) updateCloth(tSim, wnd, fl); if ((step.n = (step.n||0) + 1) % 10 === 0) renderer.shadowMap.needsUpdate = true; cloth2.geometry = cloth.geometry; updateTabs(); updateFringe(tSim, wnd);
   clothMs += (performance.now() - c0 - clothMs)*0.05;
   pushMaterial(); placeCamera(tSim);
   renderer.render(scene, camera); dirty = false;
   /* resolution governor: sustained slow frames give back device pixels, never below 1 */
   if (!RM){ acc += dt; frames++;
     if (frames === 60){ const ms = acc/frames*1000; fpsAvg = 1000/ms; acc = 0; frames = 0;
-      if (ms > 40 && dpr > 0.8){ dpr = Math.max(0.8, dpr - 0.15); resize(); }
+      if (ms > 24 && dpr > 0.5){ dpr = Math.max(0.5, dpr - 0.1); resize(); } else if (ms < 14 && dpr < 1.25 && !WEAK){ dpr = Math.min(1.25, dpr + 0.1); resize(); }
     } }
 }
 new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running){ running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!v) running = false; }).observe(host);
