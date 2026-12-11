@@ -3,9 +3,9 @@ const puppeteer = require('puppeteer');
 const fs = require('fs');
 (async () => {
   const browser = await puppeteer.launch({ headless: 'new', protocolTimeout: 0,
-    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1600,700', '--autoplay-policy=no-user-gesture-required'] });
+    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1920,840', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage();
-  await page.setViewport({ width: 1600, height: 700 });
+  await page.setViewport({ width: 1920, height: 840 });
   page.on('console', m => console.log('page:', m.text()));
   page.on('pageerror', e => console.log('pageerror:', e.message));
   await page.goto('http://localhost:8777/rec.html?list=' + process.env.LIST, { timeout: 0 });

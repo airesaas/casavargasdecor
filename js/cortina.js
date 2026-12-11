@@ -662,7 +662,7 @@ document.querySelectorAll('[data-fab]').forEach(el => el.addEventListener('click
 host.addEventListener('pointermove', e => { if (lastX !== null) gustP = Math.min(1.8, gustP + Math.abs(e.clientX - lastX)*0.012); lastX = e.clientX; });
 host.addEventListener('pointerleave', () => { lastX = null; });
 const ob = $('cxOpen'); if (ob) ob.addEventListener('click', () => { frame.kick = performance.now(); state.open = state.open > 0.5 ? 0 : 1; ob.textContent = state.open ? 'Fechar a cortina' : 'Abrir a cortina'; ob.setAttribute('aria-pressed', !!state.open); if (RM) openK = state.open; dirty = true; });
-let dirty = true, macroK = 0, aspect = 1, dpr = Math.min(devicePixelRatio || 1, matchMedia("(max-width:700px)").matches ? 1 : 1.25);
+let dirty = true, macroK = 0, aspect = 1, dpr = 1;
 function resize(){
   const w = Math.max(1, host.clientWidth || 1200), h = Math.max(1, host.clientHeight || 800);
   aspect = w/h;
@@ -706,7 +706,7 @@ function frame(now){
 function step(dt, now){
   const f = FAB[state.fab];
   if (RM) snapCur(f); else stepCur(f, dt);
-  if (!RM) { const tn = performance.now(), rdt = Math.min(0.25, (tn - (step.lt || tn))/1000); step.lt = tn; const d = state.open - openK, sp = 0.6*rdt; openK += Math.abs(d) < sp ? d : Math.sign(d)*sp; } else openK = state.open;
+  if (!RM) { const tn = performance.now(), rdt = Math.min(0.25, (tn - (step.lt || tn))/1000); step.lt = tn; const d = state.open - openK, sp = 0.4*rdt; openK += Math.abs(d) < sp ? d : Math.sign(d)*sp; } else openK = state.open;
   if (!RM) macroK += ((state.macro ? 1 : 0) - macroK)*(1 - Math.exp(-dt*2.6));
   else macroK = state.macro ? 1 : 0;
   const c0 = performance.now();
@@ -718,7 +718,7 @@ function step(dt, now){
   /* resolution governor: sustained slow frames give back device pixels, never below 1 */
   if (!RM){ acc += dt; frames++;
     if (frames === 60){ const ms = acc/frames*1000; fpsAvg = 1000/ms; acc = 0; frames = 0;
-      if (ms > 40 && dpr > 0.9){ dpr = Math.max(0.9, dpr - 0.1); resize(); }
+      /* governor off for recording */
     } }
 }
 new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running){ running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!v) running = false; }).observe(host);

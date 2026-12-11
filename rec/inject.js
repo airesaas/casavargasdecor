@@ -5,7 +5,7 @@
   performance.now = () => vt;
   window.requestAnimationFrame = cb => { q.push(cb); return q.length; };
   window.__tick = () => { vt += 1000 / 60; const c = q.splice(0); c.forEach(f => f(vt)); };
-  const W = 1600, H = 700, FPS = 60, HALF = 150; // 2.5 s open + 2.5 s close
+  const W = 1920, H = 840, FPS = 60, HALF = 210; // 3.5 s open + 3.5 s close
   const css = document.createElement('style');
   css.textContent = `#cx{position:fixed!important;left:0!important;top:0!important;width:${W}px!important;height:${H}px!important;z-index:99999!important;margin:0!important}#cx>*:not(canvas){display:none!important}html,body{overflow:hidden!important}`;
   document.documentElement.appendChild(css);
@@ -21,14 +21,14 @@
     const canvas = document.querySelector('#cx canvas');
     const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
     const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => log('ENC ' + e) });
-    enc.configure({ codec: 'avc1.640028', width: W, height: H, bitrate: 3_500_000, framerate: FPS, latencyMode: 'quality' });
+    enc.configure({ codec: 'avc1.640028', width: W, height: H, bitrate: 12_000_000, framerate: FPS, latencyMode: 'quality' });
     const light = document.getElementById('cxLight');
     const closedLight = light ? light.textContent : '';
     for (let i = 0; i < HALF * 2; i++) {
       if (i === 0 || i === HALF) ob.click();
       __tick();
       const vf = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
-      enc.encode(vf, { keyFrame: i % 30 === 0 }); vf.close();
+      enc.encode(vf, { keyFrame: i % 15 === 0 }); vf.close();
       while (enc.encodeQueueSize > 8) await wait(5);
       if (i % 20 === 0) await wait(0);
     }
@@ -38,7 +38,7 @@
   }
   window.addEventListener('load', async () => {
     try {
-      const sup = await VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: W, height: H, bitrate: 3_500_000 });
+      const sup = await VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: W, height: H, bitrate: 12_000_000 });
       log('avc supported ' + sup.supported);
       document.getElementById('cx').scrollIntoView();
       for (let k = 0; k < 400 && !document.querySelector('#cx canvas'); k++) await wait(50);
