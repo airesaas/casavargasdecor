@@ -59,3 +59,5 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - Toldo: colocar a foto do toldo que eles fizeram.
 - FEITO em 14/12: tirei a marca Ruffino dos pisos (tapete já estava sem marca).
 - Falta transcrever um áudio de 0:34 (11:18), que não baixou.
+- Áudio de 0:34 transcrito: no simulador, cada modelo (Wave, Prega macho, Rolô, Romana, Horizontal) precisa da FOTO real; a "Romana" atual está errada. Tecidos: só "Tecido com forro" e "Tecido com blackout" (FEITO 14/12, Voil escondido).
+- Áudios 11:30–11:31: trocar a foto da fachada (está antiga e feia); colocar os vídeos; o tio tem fotos melhores e o Instagram também.
