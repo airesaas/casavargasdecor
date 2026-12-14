@@ -46,3 +46,16 @@ Receita dos vídeos da cortina: `docs/RECEITA.md`.
 - `ps.json` = lista dos 58 pisos Ruffino. `pdf/*.mjs` = scripts que extraíram imagens/nomes dos catálogos PDF (precisam de `npm i pdfjs-dist canvas`/similar; ver o topo de cada arquivo).
 - Catálogos originais: no WhatsApp, conversa "Herica Casa Vargas" (15 PDFs) e "Casa Vargas - Fixo" (tapetes).
 - Fotos do Instagram: legenda de reel lida com `curl -A "facebookexternalhit/1.1" https://www.instagram.com/reel/<código>/` (tag og:image). Capas de reel vêm com ícone de play — preferir posts.
+
+## Áudios da Herica de 14/12 (11:17–11:20), transcritos
+Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
+- Simulador de cortina: as fotos estão feias e os nomes não batem com elas.
+  - Nomes certos: Wave, **Prega Macho** (não é só "Prega"), Ilhós, e há mais modelos.
+  - "Linho/Voil" não é o jeito certo; precisa mudar.
+  - Rolô e Romana não ficam ali: é cortina de tecido (a principal).
+- Incluir a opção motorizada.
+- Papel de parede: trocar algumas fotos e acrescentar outras.
+- Pisos: colocar fotos de piso vinílico.
+- Toldo: colocar a foto do toldo que eles fizeram.
+- FEITO em 14/12: tirei a marca Ruffino dos pisos (tapete já estava sem marca).
+- Falta transcrever um áudio de 0:34 (11:18), que não baixou.
