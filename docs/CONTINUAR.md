@@ -61,3 +61,4 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - Falta transcrever um áudio de 0:34 (11:18), que não baixou.
 - Áudio de 0:34 transcrito: no simulador, cada modelo (Wave, Prega macho, Rolô, Romana, Horizontal) precisa da FOTO real; a "Romana" atual está errada. Tecidos: só "Tecido com forro" e "Tecido com blackout" (FEITO 14/12, Voil escondido).
 - Áudios 11:30–11:31: trocar a foto da fachada (está antiga e feia); colocar os vídeos; o tio tem fotos melhores e o Instagram também.
+- Áudios 11:39–11:44: ela vai rever um por um, sentada junto. Faltam FOTOS de: Romana (só tem 1), Horizontal, Bee House, Horizontal de MADEIRA (nem nome tinha; adicionei no texto 14/12), Plissada (adicionei no texto). Persianas que não estão no site: ela vai listar. Faltam 2 nomes de cortinas. O tio tem fotos melhores (pedir). No simulador, ela quer uma foto melhor da cortina (print 11:44).
