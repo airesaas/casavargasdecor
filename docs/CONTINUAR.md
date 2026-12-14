@@ -34,7 +34,7 @@ Receita dos vídeos da cortina: `docs/RECEITA.md`.
 - "desde 2019" foi removido (não gostaram).
 
 ## PENDENTE — fazer com ela presente
-1. **Fotos de Bee House (colmeia) e plissada**: pedidas à Herica no WhatsApp em 11/12 18:27. Quando chegarem: recortar até 700px em `img/pe/`, adicionar em `MODS.Persiana` com filtro "Bee House" / "Plissada".
+1. Bee House: FEITO em 14/12 (2 fotos dos vídeos da Herica). **Plissada** ainda sem foto.
 2. **Áudio da Herica de 11/12 17:46 (0:14)** no WhatsApp — ninguém ouviu ainda; pode ser ajuste no site.
 3. **Catálogo de cortinas**: os PDFs dela não têm modelos de cortina; pedir fotos/catálogo.
 4. Mostrar a ela, um por um, os filtros de Persiana, Pisos, Tapete e Papel e perguntar o que tirar/renomear.
