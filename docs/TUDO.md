@@ -7,7 +7,7 @@ Leia junto: `docs/CONTINUAR.md` (pendências) e `docs/RECEITA.md` (vídeos da co
 ## 1. Quem, o quê, regras
 - Dono do projeto: Higor (filho). Loja da mãe: **Casa Vargas Decor**, Goiânia. Contato da loja no WhatsApp: conversa **"Herica Casa Vargas"** (é quem manda catálogos e opiniões).
 - Site: https://casavargasdecor.com.br — GitHub Pages, repo `airesaas/casavargasdecor` (público), branch `main`.
-- WhatsApp da loja no site: **5562999830879**.
+- WhatsApp da loja no site: **5562996676218 (principal; o outro é 5562999830879)**.
 - Regras do Higor (valem sempre):
   - "USE MEU NAVEGADOR SEMPRE": usar o Chrome dele (extensão **Claude in Chrome**), não o navegador interno.
   - Cores: laranja **#f28a16**, preto, cinza, branco.

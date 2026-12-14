@@ -16,7 +16,7 @@ Receita dos vídeos da cortina: `docs/RECEITA.md`.
 - Objeto `MODS` = modelos por produto: `[imagem, nome, filtro]`. O 3º item vira o filtro (chips aparecem com 3+ filtros; "Todos" sempre primeiro).
 - Objeto `PR` = título/descrição de cada produto (janela que abre ao clicar no card).
 - Cards de produto: `<a class="p" data-k="...">`.
-- WhatsApp da loja: 5562999830879. "♥ Gostei" manda o nome do modelo no WhatsApp.
+- WhatsApp da loja: 5562996676218 (principal; o outro é 5562999830879). "♥ Gostei" manda o nome do modelo no WhatsApp.
 
 | Produto | Modelos | Imagens |
 |---|---|---|
