@@ -13,7 +13,7 @@
     v.className = 'cxv'; stage.appendChild(v); return v;
   }
   var A = mk(), B = mk(), cur = A;
-  var st = { model: 'wave', fab: 'linen', open: true };
+  var st = { model: 'wave', fab: 'voil', open: true };
   var lightEl = document.getElementById('cxLight'), note = document.getElementById('cxNote'), ob = document.getElementById('cxOpen');
   function src(m, f) { return 'vid/c/' + m + '-' + f + '.mp4'; }
   function closedLight() { var s = LIGHT[st.model + '-' + st.fab]; return s ? parseInt(s, 10) : (st.fab === 'black' ? 4 : st.fab === 'voil' ? 78 : 42); }
@@ -47,7 +47,7 @@
     nxt.load();
   }
   function pick(el) { host.querySelectorAll('[data-model]').forEach(function (b) { if (b !== ob) b.setAttribute('aria-pressed', b === el); }); if (note && el.dataset.note) note.textContent = el.dataset.note; }
-  host.querySelectorAll('[data-model]').forEach(function (el) { el.addEventListener('click', function () { pick(el); st.model = el.dataset.model; st.fab = el.dataset.f || 'linen'; swap(); }); });
+  host.querySelectorAll('[data-model]').forEach(function (el) { el.addEventListener('click', function () { pick(el); st.model = el.dataset.model; st.fab = el.dataset.f || 'voil'; swap(); }); });
   host.querySelectorAll('[data-fab]').forEach(function (el) { el.addEventListener('click', function () { pick(el); st.fab = el.dataset.fab; swap(); }); });
   ob.addEventListener('click', toggle);
   A.addEventListener('click', toggle); B.addEventListener('click', toggle);
