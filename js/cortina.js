@@ -49,8 +49,8 @@ const FAB = {
     trans:2.4, crease:0.25, lam:0.16, amax:1.2, wp:0.12, rc:0.0011, hemH:0.035, F:0.0,
     stW:0.0005, stP:0.0030, stCol:0xe8e2d6, seam:0, wind:1.9, mass:0.4, room:0.9 },
   black:{ weave:'twill', NT:24, pitch:0.0026, twist:0.14, slub:0.5, S:2.6, ns:1.3,
-    dye0:0x2e2f33, dye1:0x33343a, shot:0.0, dvar:0.3, wearK:0.0, wearCol:0x4a4440,
-    rough:0.96, sheen:0.9, sheenR:0.8, sheenC:0x6b625a, aniso:0.0,
+    dye0:0x9c8670, dye1:0xa58f78, shot:0.0, dvar:0.3, wearK:0.0, wearCol:0xb09a84,
+    rough:0.96, sheen:0.9, sheenR:0.8, sheenC:0xc4ae92, aniso:0.0,
     trans:0.0, crease:0.9, lam:0.18, amax:1.2, wp:0.12, rc:0.0046, hemH:0.05, F:0.0,
     stW:0.0016, stP:0.011, stCol:0x2a2624, seam:0, wind:0.5, mass:1.6, room:0.0 }
 };
@@ -346,7 +346,7 @@ function updateCloth(t, wind, full){
   const ww = wind*c.wind;
   for (let j = 0; j <= NV; j++){
     const v = j*dv, vn = Math.min(1, v/H);
-    const av = c.amax*full*(0.55 + 0.45*smooth(0, 0.3, vn));
+    const av = c.amax*full;
     for (let i = 0; i <= NU; i++){
       const s = i*ds;
       const th = k*s + c.wp*Math.sin(0.43*k*s + 1.7 + 0.8*vn) + 0.12*Math.sin(0.19*k*s + 4.0*vn) + 0.25*vn
@@ -552,17 +552,21 @@ floor.rotation.x = -Math.PI/2; floor.position.set(0, TOP_Y - H - 0.012, 2.2); fl
 
 const woodTex = new THREE.CanvasTexture(noiseCanvas(256, 60, 90, 2, 5));
 woodTex.colorSpace = THREE.SRGBColorSpace; woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(6, 1);
-const rodMat = new THREE.MeshStandardMaterial({map:woodTex, color:0xb59274, roughness:0.55});
-const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 3.4, 24), rodMat);
-rod.rotation.z = Math.PI/2; rod.position.set(0, ROD_Y, 0); rod.castShadow = rod.receiveShadow = true; scene.add(rod);
-for (const sx of [-1, 1]){
-  const fin = new THREE.Mesh(new THREE.SphereGeometry(0.048, 24, 16), rodMat);
-  fin.scale.set(0.5, 0.5, 0.5); fin.position.set(sx*1.7, ROD_Y, 0); fin.castShadow = true; scene.add(fin);
-  const br = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.78, 16), rodMat);
-  br.rotation.x = Math.PI/2; br.position.set(sx*1.62, ROD_Y, -0.39); br.castShadow = true; scene.add(br);
-  const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 24), rodMat);
-  pl.rotation.x = Math.PI/2; pl.position.set(sx*1.62, ROD_Y, -0.77); scene.add(pl);
-}
+/* trilho varão suíço: perfil de alumínio branco preso no teto, dentro de uma sanca com LED */
+const rodMat = new THREE.MeshStandardMaterial({color:0xeeeeea, roughness:0.35, metalness:0.25});
+const CEIL_Y = ROD_Y + 0.035;
+const rod = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.03, 0.045), rodMat);
+rod.position.set(0, ROD_Y + 0.02, 0); rod.castShadow = rod.receiveShadow = true; scene.add(rod);
+const ceilMat = new THREE.MeshStandardMaterial({map:plaster, color:0xf3eee6, roughness:0.95});
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), ceilMat);
+ceil.rotation.x = Math.PI/2; ceil.position.set(0, CEIL_Y + 0.14, 2.75); ceil.receiveShadow = true; scene.add(ceil);
+const cove = new THREE.Mesh(new THREE.PlaneGeometry(10, 0.53), ceilMat);
+cove.rotation.x = Math.PI/2; cove.position.set(0, CEIL_Y, -0.515); scene.add(cove);
+const lip = new THREE.Mesh(new THREE.BoxGeometry(10, 0.14, 0.02), ceilMat);
+lip.position.set(0, CEIL_Y + 0.07, -0.25); lip.receiveShadow = true; scene.add(lip);
+const led = new THREE.Mesh(new THREE.BoxGeometry(10, 0.012, 0.012), new THREE.MeshBasicMaterial({color:0xffd9a0}));
+led.position.set(0, CEIL_Y - 0.004, -0.27); scene.add(led);
+const ledGlow = new THREE.PointLight(0xffc98a, 0.9, 3.2, 1.6); ledGlow.position.set(0, CEIL_Y - 0.05, -0.2); scene.add(ledGlow);
 
 /* the paper window: warm glow, kumiko bars, the source of the backlight */
 const winGroup = new THREE.Group(); winGroup.position.set(0, 0.12, -0.765); scene.add(winGroup);
@@ -649,7 +653,7 @@ function pushMaterial(){
   back.intensity = 0.2 + 1.6*state.back;
   winMat.color.setRGB(1, 1, 1).multiplyScalar(0.5 + 0.5*room);
   const sx = 0.8*(1 - 0.55*k); const isCloth = state.model === 'wave' || state.model === 'prega'; drape.visible = drapeR.visible = isCloth; if (typeof updBlind === 'function') updBlind(k, isCloth);
-  drape.scale.x = sx; drapeR.scale.x = -sx; drape.position.x = -0.66 - 0.62*k + (0.66 - sx)*0; const off = 0.56 + 0.72*k; drape.position.x = -off; drapeR.position.x = off;
+  drape.scale.x = sx; drapeR.scale.x = -sx; drape.position.x = -0.66 - 0.62*k + (0.66 - sx)*0; const off = 0.56 + 0.72*k; drape.position.x = -off; drapeR.position.x = off; drapeR.position.z = 0.045;
   const g = document.getElementById('cxLight'); const tv = Math.round(room*100) + '%'; if (g && g.__v !== tv){ g.__v = tv; g.textContent = tv; }
 }
 const $ = id => document.getElementById(id);
