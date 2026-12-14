@@ -288,6 +288,7 @@ footer{align-items:center}
 #cx .cxph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--e)}#cx .cxph img.on{opacity:1}
 #cx .cxph figcaption{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:8px 14px;border-radius:99px}#cx .cxph figcaption b{color:var(--o)}
 #cx .cxa{justify-content:flex-start}
+#cx .cxreal{margin-top:clamp(40px,6vw,70px)}#cx .cxr2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}#cx .cxr2 figure{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;margin:0}#cx .cxr2 img{width:100%;height:100%;object-fit:cover;display:block}#cx .cxr2 figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.62);color:#fff;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}#cx .cxr2 figcaption span{font-weight:400;opacity:.8;margin-left:8px}@media(max-width:700px){#cx .cxr2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -334,30 +335,27 @@ footer{align-items:center}
  </div>
 </section>
 
-<section id="cx" aria-label="Compare com e sem blackout">
+<section id="cx" aria-label="Simulador de cortinas e persianas">
  <div class="wrap cxw">
   <div class="txt">
-   <div class="kick">Compare</div>
-   <h2>Com ou sem blackout?<br><em>Veja a diferença.</em></h2>
-   <p id="cxNote">Fotos reais de clientes. Escolha e compare.</p>
+   <div class="kick">Simulador</div>
+   <h2>Abra a cortina e<br><em>veja a luz entrar.</em></h2>
+   <p id="cxNote">Cortina wave no trilho suíço, com e sem blackout. Persiana rolô em tela solar ou blackout. Feche e veja a luminosidade.</p>
    <div class="cxg"><small>Cortina</small><div class="seg" role="group" aria-label="Cortina">
-    <button data-k="c0" aria-pressed="true">Sem blackout</button>
-    <button data-k="c1" aria-pressed="false">Com blackout</button>
+    <button data-model="wave" data-f="voil" aria-pressed="true">Sem blackout</button>
+    <button data-model="wave" data-f="black" aria-pressed="false">Com blackout</button>
    </div></div>
    <div class="cxg"><small>Persiana rolô</small><div class="seg" role="group" aria-label="Persiana rolô">
-    <button data-k="p0" aria-pressed="false">Sem blackout</button>
-    <button data-k="p1" aria-pressed="false">Com blackout</button>
+    <button data-model="rolo" data-f="voil" aria-pressed="false">Tela solar</button>
+    <button data-model="rolo" data-f="black" aria-pressed="false">Blackout</button>
    </div></div>
-   <div class="cxa"><a class="btn" href="#orcamento">Pedir orçamento <i>→</i></a></div>
+   <div class="cxa"><button id="cxOpen" class="btn" aria-pressed="true">Fechar a cortina</button><div class="cxlux">Luz na sala<b id="cxLight">100%</b></div></div>
   </div>
-  <figure class="cxstage cxph">
-   <img data-k="c0" class="on" src="img/nv/cx-sem.jpg" alt="Cortina sem blackout: a luz atravessa o tecido">
-   <img data-k="c1" style="object-position:50% 20%" src="img/nv/cx-com.jpg" alt="Cortina com blackout: o tecido bloqueia a luz" loading="lazy">
-   <img data-k="p0" src="img/nv/n23.jpg" alt="Persiana rolô tela solar: filtra o sol e mantém a vista" loading="lazy">
-   <img data-k="p1" src="img/nv/n20.jpg" alt="Persiana rolô blackout fechada" loading="lazy">
-   <figcaption id="cxCap"><b>●</b> Cortina sem blackout · a luz atravessa o tecido</figcaption>
-  </figure>
  </div>
+<div class="wrap cxreal"><div class="kick">Fotos reais de clientes</div><div class="cxr2">
+  <figure><img src="img/nv/cx-sem.jpg" alt="Cortina sem blackout" loading="lazy"><figcaption>Sem blackout<span>Luminosidade suave no ambiente</span></figcaption></figure>
+  <figure><img src="img/nv/cx-com.jpg" alt="Cortina com blackout" loading="lazy" style="object-position:50% 20%"><figcaption>Com blackout<span>Bloqueia a luminosidade</span></figcaption></figure>
+ </div></div>
 </section>
 
 <section id="trabalhos">
@@ -463,7 +461,7 @@ function openP(k){var p=PR[k];var ms=MODS[k]||[],g=$('pmods');g.innerHTML=ms.len
 })();
 ;(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section:not(#topo):not(#cx) h2,section:not(#topo) .kick,.p,.ex figure,.ppi,.vids>div,.rv blockquote,.form,.info>div,.fach,.faq details');els.forEach(function(e,i){e.classList.add('fx');e.style.transitionDelay=((i%4)*0.12)+'s'});var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('in',en.isIntersecting)})},{rootMargin:'0px 0px -8% 0px',threshold:0.12});els.forEach(function(e){io.observe(e)})})();
 </script>
-<script>(function(){var h=document.getElementById('cx');if(!h)return;var C={c0:'Cortina sem blackout · a luz atravessa o tecido',c1:'Cortina com blackout · o tecido bloqueia a luz',p0:'Persiana rolô sem blackout · filtra o sol e mantém a vista',p1:'Persiana rolô com blackout · bloqueia a luz'};var cap=document.getElementById('cxCap');h.querySelectorAll('button[data-k]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;h.querySelectorAll('button[data-k]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});h.querySelectorAll('.cxph img').forEach(function(i){i.classList.toggle('on',i.dataset.k===k)});cap.innerHTML='<b>●</b> '+C[k]})})})();</script>
+<script>window.CX_LIGHT={"prega-black":"0%","rolo-linen":"42%","rolo-voil":"90%","rolo-black":"0%","romana-linen":"42%","romana-voil":"90%","romana-black":"0%","horiz-linen":"42%","horiz-voil":"90%","horiz-black":"0%","wave-linen":"42%","wave-voil":"90%","wave-black":"0%","prega-linen":"42%","prega-voil":"90%"}</script><script src="js/cortina-video.js?v=2" defer></script>
 <div id="wall" class="wall" onclick="if(event.target===this||event.target.closest('.wx'))this.classList.remove('on')"><div class="wbox"><button class="wx" aria-label="Fechar">✕</button><div class="room"><div class="wl"></div><div class="wsh"></div><div class="flo"></div>
 <svg class="sofa" viewBox="0 0 400 150"><rect x="20" y="40" width="360" height="70" rx="18" fill="#cfc6b8"/><rect x="0" y="60" width="50" height="70" rx="16" fill="#bfb5a6"/><rect x="350" y="60" width="50" height="70" rx="16" fill="#bfb5a6"/><rect x="45" y="80" width="310" height="45" rx="10" fill="#d9d1c4"/><rect x="60" y="20" width="90" height="70" rx="14" fill="#e8e1d6"/><rect x="250" y="20" width="90" height="70" rx="14" fill="#e8e1d6"/><rect x="40" y="125" width="8" height="22" fill="#5a4a3a"/><rect x="352" y="125" width="8" height="22" fill="#5a4a3a"/></svg>
 <svg class="lamp" viewBox="0 0 60 260"><path d="M10 0h40l8 50H2z" fill="#f3e3c4"/><rect x="28" y="50" width="4" height="200" fill="#333"/><rect x="12" y="248" width="36" height="8" rx="4" fill="#333"/></svg>
