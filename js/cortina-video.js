@@ -5,7 +5,7 @@
   var HALF = 3.5, END = 6.98;
   var LIGHT = window.CX_LIGHT || {};
   var old = document.getElementById('gl'); if (old) old.remove();
-  var stage = document.createElement('div'); stage.className = 'cxstage'; var tx = host.querySelector('.txt'); host.insertBefore(stage, tx ? tx.nextSibling : host.firstChild);
+  var stage = document.createElement('div'); stage.className = 'cxstage'; var tx = host.querySelector('.txt'); (tx ? tx.parentNode : host).insertBefore(stage, tx ? tx.nextSibling : host.firstChild);
   function mk() {
     var v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
@@ -13,7 +13,7 @@
     v.className = 'cxv'; stage.appendChild(v); return v;
   }
   var A = mk(), B = mk(), cur = A;
-  var st = { model: 'wave', fab: 'linen', open: false };
+  var st = { model: 'wave', fab: 'linen', open: true };
   var lightEl = document.getElementById('cxLight'), note = document.getElementById('cxNote'), ob = document.getElementById('cxOpen');
   function src(m, f) { return 'vid/c/' + m + '-' + f + '.mp4'; }
   function closedLight() { var s = LIGHT[st.model + '-' + st.fab]; return s ? parseInt(s, 10) : (st.fab === 'black' ? 4 : st.fab === 'voil' ? 78 : 42); }
@@ -53,7 +53,7 @@
   A.addEventListener('click', toggle); B.addEventListener('click', toggle);
   // primeiro vídeo
   A.src = src(st.model, st.fab); A.classList.add('on');
-  A.addEventListener('loadeddata', function () { A.currentTime = 0.001; setLight(0); }, { once: true });
+  A.addEventListener('loadeddata', function () { A.currentTime = HALF - 0.04; setLight(1); }, { once: true });
   document.documentElement.classList.add('gl-on');
   // pré-carrega os outros tecidos do modelo atual quando a seção aparece
   new IntersectionObserver(function (es, io) { if (!es[0].isIntersecting) return; io.disconnect();
