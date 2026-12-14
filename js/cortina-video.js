@@ -46,8 +46,8 @@
     nxt.addEventListener('seeked', show, { once: true });
     nxt.load();
   }
-  function pick(el) { el.parentNode.querySelectorAll('button[aria-pressed]').forEach(function (b) { if (b !== ob) b.setAttribute('aria-pressed', b === el); }); if (note && el.dataset.note) note.textContent = el.dataset.note; }
-  host.querySelectorAll('[data-model]').forEach(function (el) { el.addEventListener('click', function () { pick(el); st.model = el.dataset.model; swap(); }); });
+  function pick(el) { host.querySelectorAll('[data-model]').forEach(function (b) { if (b !== ob) b.setAttribute('aria-pressed', b === el); }); if (note && el.dataset.note) note.textContent = el.dataset.note; }
+  host.querySelectorAll('[data-model]').forEach(function (el) { el.addEventListener('click', function () { pick(el); st.model = el.dataset.model; st.fab = el.dataset.f || 'linen'; swap(); }); });
   host.querySelectorAll('[data-fab]').forEach(function (el) { el.addEventListener('click', function () { pick(el); st.fab = el.dataset.fab; swap(); }); });
   ob.addEventListener('click', toggle);
   A.addEventListener('click', toggle); B.addEventListener('click', toggle);
