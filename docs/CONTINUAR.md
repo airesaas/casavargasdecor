@@ -99,3 +99,12 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
   3. Toldo feito por eles; piso vinílico instalado; rodapé; papel de parede em ambiente; fachada nova.
   4. Fotos do tio (melhores); automatizadas (foto/vídeo); vídeos de trabalhos se quiser reativar a seção de vídeos.
 - Quando chegarem fotos: trocar imagens dos painéis do topo e dos cards por fotos de AMBIENTE (preferência dela).
+
+## 14/12 noite — fotos novas da Herica (43 fotos + 14 vídeos + par com/sem blackout)
+- Fotos reduzidas em `img/nv/nNN.jpg` (numeração da prancha). Originais/vídeos ficaram no computador do Higor (Downloads, 14/12 17:02–17:40).
+- **Simulador 3D substituído** por comparador de FOTOS REAIS (#cx): Cortina sem/com blackout (`img/nv/cx-sem.jpg`, `cx-com.jpg` — mesma sala, ela mandou) e Persiana rolô sem/com (n23 sacada tela solar / n20 área gourmet blackout). Script inline troca a foto com fade. `js/cortina-video.js` não é mais carregado (vídeos 3D em vid/c ficaram sem uso). Trilho suíço deixa de ser problema.
+- Botão do topo: "Ver com e sem blackout".
+- Topo: Cortinas=n35, Persianas=n05, Toldos=n40. Cards: Cortinas=n25, Persianas=n15 (romana), Toldos=n18.
+- Trabalhos reais (4 fotos): n35, n41, n27, n26.
+- Pop-ups (MODS): +15 cortinas, +11 persianas (romana, horizontal alumínio/madeira, rolô), +8 toldos.
+- 14 vídeos novos (17:04–17:06) NÃO usados ainda — podem voltar como seção de vídeos.
