@@ -108,3 +108,12 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - Trabalhos reais (4 fotos): n35, n41, n27, n26.
 - Pop-ups (MODS): +15 cortinas, +11 persianas (romana, horizontal alumínio/madeira, rolô), +8 toldos.
 - 14 vídeos novos (17:04–17:06) NÃO usados ainda — podem voltar como seção de vídeos.
+
+## 14/12 noite (2) — sugestões aplicadas (Higor aprovou tudo menos WebP e botão "Quero essa")
+- Topo: painel Persianas = n23 (sacada clara). Menu "Tecidos" → "Blackout". Card Cortinas: "Wave, prega macho e outros modelos".
+- Faixa laranja abaixo do topo (`.trust`): 10x sem juros · Medição na sua casa · Sob medida com instalação · ★ 4,8 no Google.
+- Seção Vídeos "Veja instalado." voltou com 4 vídeos novos sem marca d'água (`vid/nv/v1-4.mp4`, 960p, sem som, poster jpg).
+- SEO: title "Cortinas e Persianas em Goiânia | Casa Vargas Decor", meta description, og:image, canonical, JSON-LD HomeAndConstructionBusiness (endereço, telefone, nota 4.8, Instagram/Facebook).
+- Removidos do repo: `vid/c/` (vídeos 3D) e `js/cortina-video.js`.
+- Avaliações do Google já existiam (#avaliacoes).
+- Falta: foto nova da fachada; fotos antes/depois; cadastrar o site na Ficha do Google (Higor faz no Google Business).
