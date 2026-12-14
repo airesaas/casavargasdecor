@@ -117,3 +117,46 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - Removidos do repo: `vid/c/` (vídeos 3D) e `js/cortina-video.js`.
 - Avaliações do Google já existiam (#avaliacoes).
 - Falta: foto nova da fachada; fotos antes/depois; cadastrar o site na Ficha do Google (Higor faz no Google Business).
+
+## 14/12/2026 NOITE (fim) — HANDOFF COMPLETO para seguir em casa
+
+### Estado do site NO AR (branch main, último commit "Topo: foto de tapete mais bonita")
+- Topo: 6 painéis (Cortinas n35, Persianas n23, Tapetes **tp/t019** (trocado: Higor achou o t007 feio), Papel pp/m06, Toldos n40, Pisos ps/p04). Logo/título no tamanho que a Herica aprovou (NÃO diminuir).
+- Faixa laranja `.trust` abaixo do topo: 10x sem juros · Medição na sua casa · Sob medida com instalação · ★ 4,8 no Google.
+- Menu: Produtos · Blackout(#cx) · Trabalhos · Avaliações · Contato.
+- #cx NO AR = comparador de FOTOS reais (cx-sem.jpg / cx-com.jpg / n23 / n20), botões "Sem blackout/Com blackout" para cortina e rolô. ⚠ A Herica corrigiu: rolô NÃO é com/sem blackout, é **Tela solar / Blackout** (corrigido só na branch wip-simulacao, ainda não no ar).
+- Seção Vídeos "Veja instalado." com 4 vídeos novos `vid/nv/v1-4.mp4` (+ poster .jpg), sem som, preload none. Escolhidos entre os 14 que ela mandou, sem marca TikTok: v1 persiana horizontal madeira sala TV, v2 wave motorizada (aparece controle), v3 horizontal madeira escritório, v4 rolô escritório. Originais em scratchpad `novas/*.mp4` (lista `vl.txt`), também no WhatsApp.
+- SEO: title "Cortinas e Persianas em Goiânia | Casa Vargas Decor", meta description, canonical, og:*, JSON-LD HomeAndConstructionBusiness (endereço Rua 86 Setor Sul, tel 62 99667-6218, nota 4.8, Insta/Face).
+- Removidos do main: `vid/c/` (vídeos 3D antigos) e `js/cortina-video.js` (estão no histórico git, commit 5efc803).
+- Avaliações Google reais já existiam em #avaliacoes.
+
+### Em andamento: REFAZER A SIMULAÇÃO 3D (pedido do Higor: "refaça a simulação com as cortinas apresentadas e aquele negócio que ela falou em cima" = trilho varão suíço)
+1. Cena 3D editada na branch **`gravacao`** (`js/cortina.js`), já com push:
+   - Varão de madeira trocado por **trilho suíço branco no teto** (BoxGeometry 3.6×0.03×0.045, rodMat alumínio branco) + **sanca de gesso com fita LED** (ceil, cove, lip, led, PointLight ledGlow).
+   - Wave: dobras uniformes do topo à barra (`av = c.amax*full`), painel direito com `drapeR.position.z = 0.045` → acabou o "V" no meio quando fechada.
+   - Blackout: cor de cinza escuro → **bege** (dye0 0x9c8670) como as fotos dela.
+   - Testado ao vivo no Chrome (porta 8790 servindo a pasta `gv`): fechada e aberta, bonito, sem erro.
+2. Push na `gravacao` disparou o GitHub Actions "Gravar cortinas", run **49390757987** (5 jobs: wave, prega, rolo, romana, horiz; ~35 min). Baixar:
+   `gh run download 49390757987 -R airesaas/casavargasdecor -D rv` → copiar `rv/videos-*/vid/c/*.mp4` para `vid/c/` do site.
+   CONFERIR os vídeos antes (amostrar quadros: trilho aparece? sem tela preta? sem V?).
+3. Site preparado na branch **`wip-simulacao`** (push feito, NÃO está no ar):
+   - #cx volta a ser o simulador em vídeo (markup do commit 5efc803) + `js/cortina-video.js?v=2` + `window.CX_LIGHT`.
+   - Texto: "Cortina wave no trilho suíço, com e sem blackout. Persiana rolô em tela solar ou blackout. Feche e veja a luminosidade."
+   - Botões rolô: "Tela solar" / "Blackout". Cortina: "Sem blackout" / "Com blackout".
+   - Abaixo do simulador: bloco "Fotos reais de clientes" (`.cxreal/.cxr2`) com cx-sem.jpg e cx-com.jpg lado a lado; legendas "Luminosidade suave no ambiente" / "Bloqueia a luminosidade".
+   - Para publicar: `git checkout main && git merge wip-simulacao`, adicionar `vid/c/*.mp4` novos, testar local (node _parts/srv.js, porta 8765), push, conferir com curl.
+
+### Áudios da Herica 14/12 17:57 e 17:58 (transcritos)
+- O print que ela mandou era só modelo do chat para eu fazer igual.
+- **Persiana rolô = tela solar e blackout** (não "com/sem blackout"). Cortina de tecido = com e sem blackout.
+- NÃO escrever "a luz atravessa o tecido" — o certo é luminosidade ("atravessa a luminosidade"), não o fio.
+- Ela vai mandar (via pai do Higor) as **fichas de tela solar e blackout de persiana**: ler o verso e usar as especificações reais (bloqueia raios UV, reduz o calor, absorve calor, mantém visibilidade etc.). Ainda NÃO recebidas. Quando chegar: atualizar textos do simulador, PR["Persiana"] e card Persianas.
+
+### Pendências
+- [ ] Baixar/conferir vídeos do run 49390757987, mesclar wip-simulacao no main, publicar.
+- [ ] Fichas tela solar/blackout → textos.
+- [ ] Foto nova da fachada; fotos antes/depois (Herica).
+- [ ] Higor: colocar link do site na Ficha do Google.
+- [ ] Mobile ainda não testado (resize_window não funcionou no Chrome dele).
+- Não feitos por decisão do Higor: #4 WebP/otimizar imagens, #7 botão "Quero essa" nas fotos.
+- Sobra no CSS: regra `#cx .cxph` do comparador antigo (inofensiva).
