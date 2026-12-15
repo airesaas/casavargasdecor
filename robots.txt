@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ferramentas/
+Disallow: /docs/
+
+Sitemap: https://casavargasdecor.com.br/sitemap.xml
