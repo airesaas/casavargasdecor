@@ -1,4 +1,62 @@
-# Continuar o site Casa Vargas em casa (com a Herica junto)
+# Continuar o site Casa Vargas (para qualquer IA ou pessoa)
+
+**Estado em 15/12/2026, 16:30.** Site: https://casavargasdecor.com.br. Repositório `airesaas/casavargasdecor`:
+- branch `main` = site (GitHub Pages; publica ~1 min depois do push);
+- branch `gravacao` = gravador dos vídeos do simulador de cortina (roda no GitHub Actions ao dar push).
+
+## Como trabalhar
+```
+gh repo clone airesaas/casavargasdecor && cd casavargasdecor
+node ferramentas/srv.js          # http://localhost:8765
+node ferramentas/paginas.js      # SEMPRE depois de mexer em MODS/PR: refaz as 6 páginas por produto, sitemap e robots
+git add -A && git commit -m "..." && git push   # publica
+```
+Para confirmar que publicou: `curl -s "https://casavargasdecor.com.br/?x$RANDOM" | grep "texto novo"`.
+
+## Onde fica cada coisa (quase tudo em `index.html`)
+- `var MODS={Produto:[[imagem, legenda, filtro],...]}`: as fotos de cada produto. A legenda é "Modelo · Ambiente/Cor". O 3º item é o botão de filtro.
+- `PR={"Toldo":["Título","descrição","imagem principal"],...}`: a janela que abre ao clicar no card.
+- `function chips(k,ms)`: monta os botões de filtro. `ord` = ordem dos botões. Lá dentro também:
+  - Pisos sempre mostra os botões de grupo "Piso Vinílico" e "Painel Ripado".
+  - Cortina sempre mostra "Movimento Novo" (ainda sem fotos; aparece a mensagem "Fotos deste modelo em breve").
+  - Persiana sempre mostra "Sun Sheer".
+  - Toldo mostra fixo: Toldo Copacabana Braço Articulado, Toldo Copacabana Pivotante, Toldo Ipanema Vertical.
+- No clique do filtro, a variável `G` define os grupos: Piso Vinílico = Sofisticato, Nobile, Bravo e Studio; Painel Ripado = Terraza, Velluto e Splendore.
+- Vídeos "Veja instalado" (`<div class="vids">`): `vid/nv/v1..v10` (v2 foi removido: tinha a mão com o controle). Botão de play laranja próprio.
+- Scripts de cada mudança já feita: `ferramentas/historico/*.js` (servem de exemplo de como editar MODS com segurança: acha `var MODS=`, faz JSON.parse, altera e grava).
+
+## Regras da Herica e do Higor (NÃO desfazer)
+- Cores do site: laranja #f28a16, preto, cinza e branco. Sem efeito ao rolar, só fade-in. Precisa rodar liso (60fps) e ficar bonito.
+- **Não pode aparecer "Ruffino"** em lugar nenhum (texto nem foto com logo). Os pisos são do catálogo Ruffino (`catalogo_digital_completo_2026.pdf`, que está no WhatsApp da Herica), mas o site não cita a marca.
+- Os nomes devem seguir **exatamente o catálogo**. Não inventar categoria (ex.: "Sofisticato Studio" NÃO existe; é só "Studio").
+- Fotos feias ou de baixa qualidade não entram. Fotos de catálogo vão recortadas, sem borda e sem logo.
+- Persiana rolô = "Tela solar / Blackout". Dizer "luminosidade". Não diminuir o logo do topo.
+- Romana Roof é **persiana Romana**, NÃO é toldo.
+- Herica manda áudios confusos; na dúvida, seguir o catálogo.
+
+## Como está cada produto agora
+- **Pisos:** Piso Vinílico (Sofisticato 12 cores + ambiente Carambola; Nobile 12 + Curupixá; Bravo 6 + Embaúba; Studio 12 cores (Lunar, Chumbo, Grafite, Titânio, Areia, Neblina, Calacata, Marmogris, Crema, Concreto, Cimento Queimado, Griggio) + ambiente Neblina). Painel Ripado: área externa = Terraza; área interna = Velluto e Splendore. Rodapé: 2 fotos. Amostras em `img/ps/R*.jpg` (código do catálogo); ambientes em `img/ps/a-*.jpg`.
+- **Cortina:** 52 fotos. Wave 21, Prega Americana 29, Prega Macho 2 (classificado olhando o topo de cada cortina; a Herica pode corrigir). Movimento Novo sem foto. "Auditório" virou "Teatro".
+- **Persiana:** Painel, Romana (inclui as 12 fotos do Romana Roof), Dual Vision, Rolô (as 2 melhores, h51 e h52, na frente; a da árvore de Natal veio das cortinas), Horizontal, Bee House, Sun Sheer (sem foto).
+- **Toldo:** 10 fotos (Ipanema Vertical 8, Copacabana Pivotante 2, Braço Articulado 0).
+- **Tapete:** 32; o verde (Herat New) está em Formas orgânicas.
+- **Papel de parede:** 119 (books soltos "Modelo N" foram tirados).
+- **Simulador de cortina:** blackout agora bege, não preta (`vid/c/wave-black.mp4` e `rolo-black.mp4`, gravados de novo na branch `gravacao`).
+
+## PENDENTE (em ordem)
+1. **Toldos:** a Herica vai mandar fotos de cada um (principalmente Braço Articulado). Quando chegarem, colocar em `MODS.Toldo` com o filtro exato: "Toldo Copacabana Braço Articulado", "Toldo Copacabana Pivotante" ou "Toldo Ipanema Vertical". Ela citou um "Camboriú", mas ainda não mandou.
+2. **Fotos de hoje (15/12) ainda não usadas:** pôr cada uma no produto certo. Se for Romana, vai em Romana; se for Painel, em Painel; se for Toldo, em Toldo. Estão em `Downloads` do PC do Higor. O vídeo da pasta "Herica 14h20" com o rapaz na loja abrindo o teto é Romana Roof (já está como v7).
+3. **Rodapé:** ela quer mais fotos. As da página 15/16 do catálogo (perfis brancos e pretos) podem ser recortadas.
+4. **Papel de parede:** ela mandou catálogos no WhatsApp (Book digital Avalon 2, Essencial, Tramas, Texture III; Bobinex Revoada e Sonhos; Coleção Mundo; Coleção Texturas II). Ela quer o site igual ao catálogo, com o nome de cada modelo e cor.
+5. **Cortinas:** ela pode revisar os modelos (Wave, Prega Americana ou Prega Macho) foto por foto. Faltam fotos de Movimento Novo.
+6. **Persiana:** faltam fotos de Sun Sheer e Plissada.
+
+## Ferramentas no PC do Higor (não estão no git)
+- ffmpeg: `npm i ffmpeg-static` (para recortar e comprimir vídeo: 540x960, crf 27, sem áudio, `+faststart`).
+- Ler o PDF do catálogo: `npm i mupdf`, depois rodar os scripts de `ferramentas/pdf/*.mjs` (`nm.mjs` = texto das páginas; `lines.mjs` = nomes e códigos com posição; para extrair as imagens, rodar `page.run` com um Device `fillImage`).
+
+---
+# Histórico anterior (11/12)
 
 Estado em 2026-12-11, 18:30. Site no ar: https://casavargasdecor.com.br
 Repositório: https://github.com/airesaas/casavargasdecor (branch `main` = site; branch `gravacao` = gravador dos vídeos da cortina).
