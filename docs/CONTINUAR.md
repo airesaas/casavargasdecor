@@ -225,3 +225,4 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - 15/12 17:10: ao escolher uma linha de piso aparece a especificação do catálogo (tamanho, espessura 2 ou 3 mm, ambiente, uso, garantia; rodapé 15 mm, Slim 10 mm, Light 13 mm). Texto no objeto SP dentro do clique dos filtros (script ferramentas/historico/pisos-spec.js).
 - 15/12 17:15: especificação só com os dados da ficha do catálogo (sem texto extra). Herica não quer nada inventado.
 - 15/12 17:20: ficha "ESPECIFICAÇÕES" fica no FIM das fotos de Pisos, sempre à vista (Todos = todas as linhas; filtro = só a linha/grupo).
+- 15/12 17:35: Rodapé com 33 fotos: 31 perfis recortados das págs. 15 e 16 do catálogo (img/rd/rdN.jpg; nomes em ferramentas/rodapes.txt), mais 2 ambientes.

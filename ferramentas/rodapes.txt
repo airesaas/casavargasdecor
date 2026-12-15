@@ -1,0 +1,31 @@
+0|15|140|612|Rodapé de 15 mm · Branco Frisado 5 cm
+1|15|844|612|Rodapé de 15 mm · Branco Frisado 7 cm
+2|15|1552|612|Rodapé de 15 mm · Branco Frisado 10 cm
+3|15|140|936|Rodapé de 15 mm · Branco Frisado 15 cm
+4|15|844|936|Rodapé de 15 mm · Branco Frisado 20 cm
+5|15|1552|936|Rodapé de 15 mm · Branco Liso 3 cm
+6|15|144|1256|Rodapé de 15 mm · Branco Liso 5 cm
+7|15|848|1256|Rodapé de 15 mm · Branco Liso 7 cm
+8|15|1552|1256|Rodapé de 15 mm · Branco Liso 10 cm
+9|15|144|1580|Rodapé de 15 mm · Branco Liso 15 cm
+10|15|848|1580|Rodapé de 15 mm · Preto Frisado 7 cm
+11|15|1552|1580|Rodapé de 15 mm · Preto Frisado 10 cm
+12|15|144|1900|Rodapé de 15 mm · Preto Frisado 15 cm
+13|15|848|1900|Rodapé de 15 mm · Preto Liso 7 cm
+14|15|1552|1900|Rodapé de 15 mm · Preto Liso 10 cm
+15|15|140|2388|Rodapé Slim de 10 mm · Branco Frisado 7 cm
+16|15|844|2388|Rodapé Slim de 10 mm · Branco Frisado 10 cm
+17|15|1552|2388|Rodapé Slim de 10 mm · Branco Frisado 15 cm
+18|15|144|2708|Rodapé Slim de 10 mm · Branco Liso 7 cm
+19|15|848|2708|Rodapé Slim de 10 mm · Branco Liso 10 cm
+20|15|1552|2708|Rodapé Slim de 10 mm · Branco Liso 15 cm
+21|16|96|1352|Rodapé Light de 13 mm · Branco Liso 7 cm
+22|16|96|1672|Rodapé Light de 13 mm · Branco Liso 10 cm
+23|16|96|1996|Rodapé Light de 13 mm · Preto Liso 10 cm
+24|16|96|2316|Rodapé Light de 13 mm · Branco Liso 12 cm
+25|16|96|2640|Rodapé Light de 13 mm · Branco Liso 15 cm
+26|16|748|1352|Rodapé Light de 13 mm · Branco Frisado 7 cm
+27|16|748|1672|Rodapé Light de 13 mm · Branco Frisado 10 cm
+28|16|752|1996|Rodapé Light de 13 mm · Preto Frisado 10 cm
+29|16|748|2316|Rodapé Light de 13 mm · Branco Frisado 12 cm
+30|16|748|2640|Rodapé Light de 13 mm · Branco Frisado 15 cm
