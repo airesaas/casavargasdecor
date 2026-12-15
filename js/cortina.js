@@ -49,10 +49,10 @@ const FAB = {
     trans:2.4, crease:0.25, lam:0.16, amax:1.2, wp:0.12, rc:0.0011, hemH:0.035, F:0.0,
     stW:0.0005, stP:0.0030, stCol:0xe8e2d6, seam:0, wind:1.9, mass:0.4, room:0.9 },
   black:{ weave:'twill', NT:24, pitch:0.0026, twist:0.14, slub:0.5, S:2.6, ns:1.3,
-    dye0:0x9c8670, dye1:0xa58f78, shot:0.0, dvar:0.3, wearK:0.0, wearCol:0xb09a84,
-    rough:0.96, sheen:0.9, sheenR:0.8, sheenC:0xc4ae92, aniso:0.0,
+    dye0:0xe6dccb, dye1:0xece3d4, shot:0.0, dvar:0.3, wearK:0.0, wearCol:0xf0e8dc,
+    rough:0.94, sheen:0.7, sheenR:0.7, sheenC:0xeee4d4, aniso:0.0,
     trans:0.0, crease:0.9, lam:0.18, amax:1.2, wp:0.12, rc:0.0046, hemH:0.05, F:0.0,
-    stW:0.0016, stP:0.011, stCol:0x2a2624, seam:0, wind:0.5, mass:1.6, room:0.0 }
+    stW:0.0016, stP:0.011, stCol:0xcfc3b0, seam:0, wind:0.5, mass:1.6, room:0.35 }
 };
 const col = h => new THREE.Color(h);
 
