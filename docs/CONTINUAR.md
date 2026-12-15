@@ -22,7 +22,7 @@ Para confirmar que publicou: `curl -s "https://casavargasdecor.com.br/?x$RANDOM"
   - Persiana sempre mostra "Sun Sheer".
   - Toldo mostra fixo: Toldo Copacabana Braço Articulado, Toldo Copacabana Pivotante, Toldo Ipanema Vertical.
 - No clique do filtro, a variável `G` define os grupos: Piso Vinílico = Sofisticato, Nobile, Bravo e Studio; Painel Ripado = Terraza, Velluto e Splendore.
-- Vídeos "Veja instalado" (`<div class="vids">`): `vid/nv/v1..v10` (v2 foi removido: tinha a mão com o controle). Botão de play laranja próprio.
+- Vídeos "Veja instalado" (`<div class="vids">`): `vid/nv/v1..v10` (v2 e v7 removidos a pedido). Botão de play laranja próprio.
 - Scripts de cada mudança já feita: `ferramentas/historico/*.js` (servem de exemplo de como editar MODS com segurança: acha `var MODS=`, faz JSON.parse, altera e grava).
 
 ## Regras da Herica e do Higor (NÃO desfazer)
@@ -218,3 +218,5 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - [ ] Mobile ainda não testado (resize_window não funcionou no Chrome dele).
 - Não feitos por decisão do Higor: #4 WebP/otimizar imagens, #7 botão "Quero essa" nas fotos.
 - Sobra no CSS: regra `#cx .cxph` do comparador antigo (inofensiva).
+
+- 15/12 16:40: Studio continua UMA pasta, mas a legenda diz de qual piso é: "Piso Studio Sofisticato/Nobile/Bravo · Cor". Sem destaque nos botões Piso Vinílico/Painel Ripado. Vídeo do Romana Roof abrindo no teto (v7) removido.
