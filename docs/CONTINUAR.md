@@ -34,17 +34,22 @@ Para confirmar que publicou: `curl -s "https://casavargasdecor.com.br/?x$RANDOM"
 - Romana Roof é **persiana Romana**, NÃO é toldo.
 - Herica manda áudios confusos; na dúvida, seguir o catálogo.
 
-## Como está cada produto agora
-- **Pisos:** Piso Vinílico (Sofisticato 12 cores + ambiente Carambola; Nobile 12 + Curupixá; Bravo 6 + Embaúba; Studio 12 cores (Lunar, Chumbo, Grafite, Titânio, Areia, Neblina, Calacata, Marmogris, Crema, Concreto, Cimento Queimado, Griggio) + ambiente Neblina). Painel Ripado: área externa = Terraza; área interna = Velluto e Splendore. Rodapé: 2 fotos. Amostras em `img/ps/R*.jpg` (código do catálogo); ambientes em `img/ps/a-*.jpg`.
-- **Cortina:** 52 fotos. Wave 21, Prega Americana 29, Prega Macho 2 (classificado olhando o topo de cada cortina; a Herica pode corrigir). Movimento Novo sem foto. "Auditório" virou "Teatro".
-- **Persiana:** Painel, Romana (inclui as 12 fotos do Romana Roof), Dual Vision, Rolô (as 2 melhores, h51 e h52, na frente; a da árvore de Natal veio das cortinas), Horizontal, Bee House, Sun Sheer (sem foto).
-- **Toldo:** 10 fotos (Ipanema Vertical 8, Copacabana Pivotante 2, Braço Articulado 0).
-- **Tapete:** 32; o verde (Herat New) está em Formas orgânicas.
-- **Papel de parede:** 119 (books soltos "Modelo N" foram tirados).
-- **Simulador de cortina:** blackout agora bege, não preta (`vid/c/wave-black.mp4` e `rolo-black.mp4`, gravados de novo na branch `gravacao`).
+## Como está cada produto agora (atualizado 15/12 17:45)
+- **Pisos** (botões curtos; legenda com nome completo, ex. "Piso Vinílico Sofisticato · Carambola"):
+  - Grupos: **Piso Vinílico** = Sofisticato (12 cores + ambiente Carambola), Nobile (12 + Curupixá), Bravo (6 + Embaúba), Studio (12: Sofisticato Lunar/Chumbo; Nobile Calacata/Marmogris/Crema/Concreto/Cimento Queimado/Griggio; Bravo Grafite/Titânio/Areia/Neblina, + ambiente Neblina). Studio é UMA pasta só; a legenda diz de qual piso é ("Piso Vinílico Studio Nobile · Calacata").
+  - **Painel Ripado** = Terraza (área externa), Velluto e Splendore (área interna).
+  - **Rodapé**: 33 fotos = 2 ambientes + 31 perfis do catálogo (Rodapé 15 mm, Slim 10 mm, Light 13 mm; branco/preto, liso/frisado, cada um com a altura em cm). Arquivos img/rd/rdN.jpg; lista de nomes em ferramentas/rodapes.txt.
+  - **ESPECIFICAÇÕES** no fim das fotos, sempre visível (Todos = todas; filtro = só aquela linha/grupo). Só dados da ficha do catálogo (régua/placa, espessura 2 ou 3 mm, uso, garantia; ripados: área, comprimento, largura, espessura; rodapé: 15/10/13 mm, barra 2,4 m, garantia 3 anos). Objeto SP no clique dos filtros.
+  - Fonte de tudo: catalogo_digital_completo_2026.pdf (WhatsApp da Herica, 11/12). Nunca escrever o nome da fábrica.
+- **Cortina:** 52 fotos. Wave 21, Prega Americana 29, Prega Macho 2; Movimento Novo sem foto (mostra "em breve"). Auditório = Teatro.
+- **Persiana:** Painel, Romana (inclui Romana Roof), Dual Vision, Rolô (h51 e h52 na frente), Horizontal, Bee House, Sun Sheer (sem foto).
+- **Toldo:** 10 fotos. Botões fixos: Toldo Copacabana Braço Articulado (0), Toldo Copacabana Pivotante (2), Toldo Ipanema Vertical (8), Toldo Camboriú (0). Os que não têm foto mostram "em breve".
+- **Tapete:** 32. **Papel de parede:** 119.
+- **Vídeos "Veja instalado":** v1, v3, v4, v5, v6, v8, v9 (Sun Sheer), v10 (Dual Vision). Foram removidos o v2 (mão com controle) e o v7 (Romana Roof na loja).
+- **Simulador de cortina:** blackout bege.
 
 ## PENDENTE (em ordem)
-1. **Toldos:** a Herica vai mandar fotos de cada um (principalmente Braço Articulado). Quando chegarem, colocar em `MODS.Toldo` com o filtro exato: "Toldo Copacabana Braço Articulado", "Toldo Copacabana Pivotante" ou "Toldo Ipanema Vertical". Ela citou um "Camboriú", mas ainda não mandou.
+1. **Toldos:** fotos de Braço Articulado e Camboriú (botões já existem). a Herica vai mandar fotos de cada um (principalmente Braço Articulado). Quando chegarem, colocar em `MODS.Toldo` com o filtro exato: "Toldo Copacabana Braço Articulado", "Toldo Copacabana Pivotante" ou "Toldo Ipanema Vertical". Ela citou um "Camboriú", mas ainda não mandou.
 2. **Fotos de hoje (15/12) ainda não usadas:** pôr cada uma no produto certo. Se for Romana, vai em Romana; se for Painel, em Painel; se for Toldo, em Toldo. Estão em `Downloads` do PC do Higor. O vídeo da pasta "Herica 14h20" com o rapaz na loja abrindo o teto é Romana Roof (já está como v7).
 3. **Rodapé:** ela quer mais fotos. As da página 15/16 do catálogo (perfis brancos e pretos) podem ser recortadas.
 4. **Papel de parede:** ela mandou catálogos no WhatsApp (Book digital Avalon 2, Essencial, Tramas, Texture III; Bobinex Revoada e Sonhos; Coleção Mundo; Coleção Texturas II). Ela quer o site igual ao catálogo, com o nome de cada modelo e cor.
