@@ -232,3 +232,9 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - 15/12 17:20: ficha "ESPECIFICAÇÕES" fica no FIM das fotos de Pisos, sempre à vista (Todos = todas as linhas; filtro = só a linha/grupo).
 - 15/12 17:35: Rodapé com 33 fotos: 31 perfis recortados das págs. 15 e 16 do catálogo (img/rd/rdN.jpg; nomes em ferramentas/rodapes.txt), mais 2 ambientes.
 - 15/12 17:40: Toldo Camboriú adicionado nos filtros e no texto (sem foto ainda; Herica vai mandar).
+
+## 15/12 — fotos encontradas adicionadas (Codex)
+- Persianas: 2 fotos Sun Sheer (material Sunscreen e quadro do vídeo sem marca), 3 fotos Plissada do catálogo Persol p.24. Filtro Plissada agora tem fotos.
+- Toldos: 5 fotos do catálogo Persol p.39–40, em filtro próprio Toldo Braço Articulado, com nomes A1 Smart, A1 Premium, M1 Premium, Ares Max e Ares Mini. Não confundir com Copacabana/Camboriú. Origem Persol explícita nas legendas.
+- Arquivos em img/catalogo/, reduzidos a no máximo 1000 px. Páginas de produto regeneradas com ferramentas/paginas.js.
+- Validados no Chrome: filtros Sun Sheer/Plissada e Articulado, fotos carregadas, Camboriú continua vazio. Scripts e referências locais válidos.
