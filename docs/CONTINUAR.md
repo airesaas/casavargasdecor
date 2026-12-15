@@ -226,3 +226,4 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - 15/12 17:15: especificação só com os dados da ficha do catálogo (sem texto extra). Herica não quer nada inventado.
 - 15/12 17:20: ficha "ESPECIFICAÇÕES" fica no FIM das fotos de Pisos, sempre à vista (Todos = todas as linhas; filtro = só a linha/grupo).
 - 15/12 17:35: Rodapé com 33 fotos: 31 perfis recortados das págs. 15 e 16 do catálogo (img/rd/rdN.jpg; nomes em ferramentas/rodapes.txt), mais 2 ambientes.
+- 15/12 17:40: Toldo Camboriú adicionado nos filtros e no texto (sem foto ainda; Herica vai mandar).
