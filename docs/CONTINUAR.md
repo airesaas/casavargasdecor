@@ -220,3 +220,4 @@ Ela quer revisar tudo junto, "detalhe por detalhe, do começo".
 - Sobra no CSS: regra `#cx .cxph` do comparador antigo (inofensiva).
 
 - 15/12 16:40: Studio continua UMA pasta, mas a legenda diz de qual piso é: "Piso Studio Sofisticato/Nobile/Bravo · Cor". Sem destaque nos botões Piso Vinílico/Painel Ripado. Vídeo do Romana Roof abrindo no teto (v7) removido.
+- 15/12 16:50: nomes completos nos botões e legendas: "Piso Vinílico Sofisticato/Nobile/Bravo/Studio", "Painel Ripado Terraza/Velluto/Splendore". Studio: "Piso Vinílico Studio Nobile · Calacata".
